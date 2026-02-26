@@ -23,4 +23,8 @@ test('add todo',() => {
 
   const table = screen.getByRole('table');
   expect(table).toHaveTextContent('Go to coffee');
+
+  const clear = screen.getByText('Clear todos');
+  fireEvent.click(clear);
+  expect(table).not.toHaveTextContent('Go to coffee');
 })
